@@ -1,0 +1,20 @@
+﻿@{
+	ViewBag.Title = "Детали операции";
+}
+
+<h2>Сведения о последней выполненной операции</h2>
+
+<div style="padding: 15px; border: 1px solid #ccc; background-color: #f9f9f9; font-size: 1.2em;">
+	@if (ViewBag.ProcessedOperation != null)
+	{
+		<p>Обработанная строка: <strong>@ViewBag.ProcessedOperation</strong></p>
+	}
+	else
+	{
+		<p style="color: gray;">Вы еще не выполняли вычислений в калькуляторе.</p>
+	}
+</div>
+
+<p style="margin-top: 20px;">
+	@Html.ActionLink("Вернуться к калькулятору", "Index", "Home")
+</p>

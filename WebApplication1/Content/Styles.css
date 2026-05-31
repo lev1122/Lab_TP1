@@ -1,0 +1,19 @@
+﻿
+.input-validation-error {
+	border: 2px solid red;
+	background-color: #ffe6e6;
+}
+
+.field-validation-error {
+	color: red;
+	font-weight: bold;
+	font-size: 0.9em;
+}
+
+.textBoxStyle {
+	padding: 8px;
+	border: 1px solid #ccc;
+	border-radius: 4px;
+	font-size: 16px;
+	width: 150px;
+}

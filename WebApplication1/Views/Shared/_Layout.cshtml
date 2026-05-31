@@ -1,0 +1,28 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8" />
+	<title>@ViewBag.Title - Моя Лабораторная</title>
+
+	<link href="~/Content/Styles.css" rel="stylesheet" />
+</head>
+<body>
+
+	<div style="padding: 15px;">
+		@RenderBody()
+	</div>
+
+	<hr />
+
+	<footer style="padding: 15px; color: gray;">
+		@if (IsSectionDefined("CustomFooter"))
+		{
+			@RenderSection("CustomFooter", required: false)
+		}
+		else
+		{
+			<p>Стандартный подвал сайта</p>
+		}
+	</footer>
+</body>
+</html>

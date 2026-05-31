@@ -1,0 +1,61 @@
+﻿@model WebApplication1.Models.Calculator
+
+@{
+	ViewBag.Title = "Калькулятор";
+}
+
+<h2>Калькулятор</h2>
+
+@using (Html.BeginForm("Index", "Home", FormMethod.Post))
+{
+	<p>
+		@Html.LabelFor(m => m.Operand1):
+		@Html.TextBoxFor(m => m.Operand1, new { @class = "textBoxStyle", type = "number", min = "0", max = "255" })
+
+		@Html.ValidationMessageFor(m => m.Operand1, "", new { style = "color: red; font-size: 0.9em;" })
+	</p>
+
+	<p>
+		@Html.LabelFor(m => m.Operation):
+		@Html.RadioButtonFor(m => m.Operation, "+", new { @checked = "checked" }) <span>[+]</span>
+		@Html.RadioButtonFor(m => m.Operation, "-") <span>[-]</span>
+		@Html.RadioButtonFor(m => m.Operation, "*") <span>[*]</span>
+		@Html.RadioButtonFor(m => m.Operation, "/") <span>[/]</span>
+	</p>
+
+	<p>
+		@Html.LabelFor(m => m.Operand2):
+		@Html.TextBoxFor(m => m.Operand2, new { @class = "textBoxStyle", type = "number", min = "0", max = "255" })
+
+		@Html.ValidationMessageFor(m => m.Operand2, "", new { style = "color: red; font-size: 0.9em;" })
+	</p>
+
+	<button type="submit" name="action" value="Calc">Вычислить</button>
+	<button type="submit" name="action" value="Clear">Очистить</button>
+}
+
+<hr />
+
+<p>
+	@Html.LabelFor(m => m.Result): <strong>@Model.Result</strong>
+</p>
+
+<p style="margin-top: 20px;">
+	@Html.ActionLink("Посмотреть сведения об операции (Сессия)", "Details", "Home", null, new { @class = "textBoxStyle" })
+</p>
+
+@if (ViewBag.TargetValue != null)
+{
+	if (Model.Result == (decimal)ViewBag.TargetValue)
+	{
+		<p><em>Сообщение: Результат равен контрольному значению (@ViewBag.TargetValue).</em></p>
+	}
+	else
+	{
+		<p><em>Сообщение: Результат (@Model.Result) НЕ равен заданному значению (@ViewBag.TargetValue).</em></p>
+	}
+}
+
+@section CustomFooter {
+	<p><em>Выполнил: Морец Л.В. ИСТбд-21</em></p>
+}
